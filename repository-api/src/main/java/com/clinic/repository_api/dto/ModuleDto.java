@@ -24,9 +24,9 @@ public record ModuleDto(
         @Schema(description = "Date de mise en production (ISO `AAAA-MM-JJ`)", example = "2025-11-02")
         LocalDate dateMep,
 
-        @Schema(description = "URL d'accès externe", example = "https://dmi.clinique-ibnsina.tn")
+        @Schema(description = "URL d'accès externe", example = "https://dmi.alpha.example.test")
         String lienExterne,
 
-        @Schema(description = "URL d'accès interne", example = "http://192.168.1.40:8080")
+        @Schema(description = "URL d'accès interne", example = "http://192.0.2.40:8080")
         String lienInterne
 ) {}

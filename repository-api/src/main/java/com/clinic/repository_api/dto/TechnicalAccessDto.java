@@ -16,7 +16,7 @@ public record TechnicalAccessDto(
         @Schema(description = "Libellé descriptif", example = "Tunnel principal")
         String description,
 
-        @Schema(description = "Hôte, IP ou instance", example = "vpn.clinique-ibnsina.tn")
+        @Schema(description = "Hôte, IP ou instance", example = "vpn.alpha.example.test")
         String address,
 
         @Schema(description = "Port réseau, si pertinent", example = "1194")
@@ -28,7 +28,7 @@ public record TechnicalAccessDto(
         @Schema(description = "Mot de passe **en clair**. Chiffré en AES-256-GCM au repos et "
                 + "déchiffré à la lecture : c'est la raison d'être d'un coffre d'identifiants. "
                 + "Ne pas journaliser ni mettre en cache les réponses contenant ce champ.",
-                example = "Vpn#2026!")
+                example = "exemple-fictif")
         String password,
 
         @Schema(description = "Notes libres", example = "Renouveler le certificat en janvier.")

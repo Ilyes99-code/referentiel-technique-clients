@@ -27,11 +27,11 @@ public record ModuleRequest(
                 example = "2025-11-02")
         LocalDate dateMep,
 
-        @Schema(description = "URL d'accès externe", example = "https://dmi.clinique-ibnsina.tn", maxLength = 500)
+        @Schema(description = "URL d'accès externe", example = "https://dmi.alpha.example.test", maxLength = 500)
         @Size(max = 500, message = "Le lien externe ne doit pas dépasser 500 caractères")
         String lienExterne,
 
-        @Schema(description = "URL d'accès interne", example = "http://192.168.1.40:8080", maxLength = 500)
+        @Schema(description = "URL d'accès interne", example = "http://192.0.2.40:8080", maxLength = 500)
         @Size(max = 500, message = "Le lien interne ne doit pas dépasser 500 caractères")
         String lienInterne
 ) {}

@@ -9,7 +9,7 @@ public record ClientDto(
         @Schema(description = "Identifiant attribué par le serveur", example = "1")
         Long id,
 
-        @Schema(description = "Raison sociale", example = "Clinique Ibn Sina")
+        @Schema(description = "Raison sociale", example = "Client Démo Alpha")
         String nom,
 
         @Schema(description = "Statut contractuel", example = "en regle")

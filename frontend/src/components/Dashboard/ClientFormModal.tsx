@@ -48,7 +48,7 @@ export const ClientFormModal: React.FC<ClientFormModalProps> = ({
                 name="nom"
                 value={nom}
                 onChange={(event) => setNom(event.target.value)}
-                placeholder="Ex. Clinique Ibn Sina"
+                placeholder="Ex. Client Démo Alpha"
                 maxLength={255}
                 autoFocus
                 required

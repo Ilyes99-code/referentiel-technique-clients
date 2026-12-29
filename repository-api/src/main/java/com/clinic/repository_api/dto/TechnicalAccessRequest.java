@@ -20,7 +20,7 @@ public record TechnicalAccessRequest(
         @Size(max = 255, message = "La description ne doit pas dépasser 255 caractères")
         String description,
 
-        @Schema(description = "Hôte, IP ou instance", example = "vpn.clinique-ibnsina.tn", maxLength = 255)
+        @Schema(description = "Hôte, IP ou instance", example = "vpn.alpha.example.test", maxLength = 255)
         @Size(max = 255, message = "L'adresse ne doit pas dépasser 255 caractères")
         String address,
 
@@ -35,7 +35,7 @@ public record TechnicalAccessRequest(
         String username,
 
         @Schema(description = "Mot de passe en clair. Chiffré en AES-256-GCM avant écriture en base. "
-                + "Une chaîne vide efface le mot de passe stocké.", example = "Vpn#2026!")
+                + "Une chaîne vide efface le mot de passe stocké.", example = "exemple-fictif")
         String password,
 
         @Schema(description = "Notes libres", example = "Renouveler le certificat en janvier.")

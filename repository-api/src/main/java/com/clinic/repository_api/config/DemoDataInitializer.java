@@ -18,7 +18,7 @@ import com.clinic.repository_api.repository.TechnicalAccessRepository;
 
 /**
  * Seeds a handful of demo clients so the app isn't empty on first run locally.
- * Dev-profile only — real deployments should never get fake clinic data.
+ * Dev-profile only — real deployments should never get fake client data.
  *
  * Deliberately varied: different statuses, some clients fully populated, some
  * with no modules/access records at all, some with partial/null optional
@@ -52,36 +52,36 @@ public class DemoDataInitializer implements CommandLineRunner {
             return;
         }
 
-        seedClinicIbnSina();
-        seedPolycliniqueSfax();
-        seedCentreDiagnosticSousse();
-        seedCabinetTrabelsi();
-        seedHopitalKairouan();
-        seedCliniqueElManar();
+        seedClientAlpha();
+        seedClientBravo();
+        seedClientCharlie();
+        seedClientDelta();
+        seedClientEcho();
+        seedClientFoxtrot();
 
         log.info("Seeded {} demo clients", clientRepository.count());
     }
 
-    private void seedClinicIbnSina() {
-        Client client = saveClient("Clinique Ibn Sina", ClientStatut.EN_REGLE);
+    private void seedClientAlpha() {
+        Client client = saveClient("Client Démo Alpha", ClientStatut.EN_REGLE);
 
         saveModule(client, "DMI Web", "3.4.0",
                 LocalDate.of(2026, 6, 10), LocalDate.of(2023, 1, 15),
-                "https://dmi.clinique-ibnsina.tn", "http://192.168.1.10/dmi");
+                "https://dmi.alpha.example.test", "http://192.0.2.10/dmi");
         saveModule(client, "Compte Rendu Web", "2.1.0",
                 LocalDate.of(2026, 2, 3), LocalDate.of(2022, 11, 2),
-                "https://cr.clinique-ibnsina.tn", "http://192.168.1.11/cr");
+                "https://cr.alpha.example.test", "http://192.0.2.11/cr");
 
         // Type strings must match the frontend's fixed access-record types exactly
         // (LogMeIn / SQL Server / Admin Access / VPN Accès) — anything else is
         // invisible in AccessVault and gets silently shadowed by an auto-created
         // blank record of the expected type.
-        saveAccess(client, "VPN Accès", null, "vpn.clinique-ibnsina.tn", null,
-                "admin", "Vpn#2026!", null);
+        saveAccess(client, "VPN Accès", null, "vpn.alpha.example.test", null,
+                "admin", "exemple-fictif", null);
     }
 
-    private void seedPolycliniqueSfax() {
-        Client client = saveClient("Polyclinique Sfax", ClientStatut.EN_REGLE);
+    private void seedClientBravo() {
+        Client client = saveClient("Client Démo Bravo", ClientStatut.EN_REGLE);
 
         // No dateMaj and no links set — exercises ModuleList's null fallbacks.
         saveModule(client, "DMI Web", "3.2.1", null, LocalDate.of(2024, 5, 20), null, null);
@@ -89,43 +89,43 @@ public class DemoDataInitializer implements CommandLineRunner {
         // No access records at all — exercises AccessVault's empty state.
     }
 
-    private void seedCentreDiagnosticSousse() {
+    private void seedClientCharlie() {
         // Suspended, no modules, no access records — the fully-empty case.
-        saveClient("Centre Diagnostic Sousse", ClientStatut.SUSPENDU);
+        saveClient("Client Démo Charlie", ClientStatut.SUSPENDU);
     }
 
-    private void seedCabinetTrabelsi() {
-        Client client = saveClient("Cabinet Dr. Trabelsi", ClientStatut.EN_REGLE);
+    private void seedClientDelta() {
+        Client client = saveClient("Client Démo Delta", ClientStatut.EN_REGLE);
 
         // Only the required module name is set — every other field null.
-        saveModule(client, "Compte Rendu Web", null, null, null, "https://cr.cabinet-trabelsi.tn", null);
+        saveModule(client, "Compte Rendu Web", null, null, null, "https://cr.delta.example.test", null);
 
         // Only the password field set — description/address/port/username all null,
         // so AccessVault should only render the one field that has a value.
-        saveAccess(client, "Admin Access", null, null, null, null, "Adm!n2026#", null);
+        saveAccess(client, "Admin Access", null, null, null, null, "exemple-fictif", null);
     }
 
-    private void seedHopitalKairouan() {
-        Client client = saveClient("Hôpital Régional Kairouan", ClientStatut.SUSPENDU);
+    private void seedClientEcho() {
+        Client client = saveClient("Client Démo Echo", ClientStatut.SUSPENDU);
 
-        saveAccess(client, "SQL Server", null, "10.20.0.5", 1433,
-                "sa", "SqlP@ss2026", null);
+        saveAccess(client, "SQL Server", null, "192.0.2.50", 1433,
+                "sa", "exemple-fictif", null);
         // No password on this one — access without a password should still render cleanly.
-        saveAccess(client, "LogMeIn", "Bureau à distance secours", "10.20.0.6", null,
+        saveAccess(client, "LogMeIn", "Bureau à distance secours", "192.0.2.51", null,
                 "support", null, "Utilisé uniquement en cas d'incident.");
     }
 
-    private void seedCliniqueElManar() {
-        Client client = saveClient("Clinique El Manar", ClientStatut.EN_REGLE);
+    private void seedClientFoxtrot() {
+        Client client = saveClient("Client Démo Foxtrot", ClientStatut.EN_REGLE);
 
         saveModule(client, "DMI Web", "3.4.0",
                 LocalDate.of(2026, 7, 1), LocalDate.of(2024, 3, 12),
-                "https://dmi.clinique-elmanar.tn", "http://10.0.0.20/dmi");
+                "https://dmi.foxtrot.example.test", "http://192.0.2.20/dmi");
         // A second module with no version/dates/links at all.
         saveModule(client, "Portail Patient", null, null, null, null, null);
 
         // Only address + notes set — no username/password.
-        saveAccess(client, "VPN Accès", null, "vpn.clinique-elmanar.tn", null, null, null,
+        saveAccess(client, "VPN Accès", null, "vpn.foxtrot.example.test", null, null, null,
                 "Accès partagé avec le prestataire réseau externe.");
     }
 
